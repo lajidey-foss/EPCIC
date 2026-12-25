@@ -20,9 +20,18 @@
   "sepra_nodate",
   "section_break_uhfm",
   "invoice_details",
+  "currencies_section",
+  "currency_default",
+  "column_break_xzdc",
+  "currency_local",
   "section_break_yjgq",
   "items",
+  "totals_section",
+  "total_usd",
+  "column_break_ocur",
+  "total_local",
   "section_break_ypdj",
+  "bill_group_number",
   "company",
   "column_break_uqfi",
   "status",
@@ -139,13 +148,61 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "currencies_section",
+   "fieldtype": "Section Break",
+   "label": "Currencies (from Invoice Pairing Settings, frozen at first save)"
+  },
+  {
+   "fieldname": "currency_default",
+   "fieldtype": "Link",
+   "label": "Invoice A Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "column_break_xzdc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency_local",
+   "fieldtype": "Link",
+   "label": "Invoice B Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_usd",
+   "fieldtype": "Currency",
+   "label": "Total Default (USD)",
+   "options": "currency_default"
+  },
+  {
+   "fieldname": "column_break_ocur",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_local",
+   "fieldtype": "Currency",
+   "label": "Total Local (NGN)",
+   "options": "currency_local"
+  },
+  {
+   "fieldname": "bill_group_number",
+   "fieldtype": "Data",
+   "label": "Bill Group Number"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-10-16 17:40:31.517429",
+ "modified": "2026-11-10 21:07:19.549052",
  "modified_by": "Administrator",
  "module": "EPCIC",
  "name": "Spes",

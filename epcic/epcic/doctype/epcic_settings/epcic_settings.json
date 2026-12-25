@@ -7,15 +7,14 @@
   "currencies_section",
   "a_currency",
   "b_currency",
-  "column_break_1",
-  "selling_price_list",
-  "apply_default_taxes",
   "numbering_section",
   "base_number_format",
+  "number_preview",
   "controls_section",
-  "rule_date_basis",
+  "selling_price_list",
+  "submit_pair_together",
+  "column_break_1",
   "rounding_tolerance",
-  "column_break_2",
   "invoice_action_role"
  ],
  "fields": [
@@ -26,7 +25,7 @@
   },
   {
    "default": "USD",
-   "description": "Currency of Invoice A. Must equal the company currency.",
+   "description": "Currency of Invoice A. Must be the company's default currency.",
    "fieldname": "a_currency",
    "fieldtype": "Link",
    "label": "Invoice A Currency",
@@ -34,7 +33,8 @@
    "reqd": 1
   },
   {
-   "description": "Local currency of Invoice B.",
+   "default": "NGN",
+   "description": "Local (secondary) currency of Invoice B.",
    "fieldname": "b_currency",
    "fieldtype": "Link",
    "label": "Invoice B Currency",
@@ -42,42 +42,57 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "numbering_section",
    "fieldtype": "Section Break",
    "label": "Numbering"
   },
   {
-   "default": "INV-.YYYY.-.#####",
-   "description": "Format of the shared base number. Tokens: .YYYY. year, .FY. fiscal year, .#####. counter (required), {abbr} company abbreviation. A and B are named <number>-A and <number>-B.",
+   "default": "DOC-YYYY-MM-####",
+   "description": "Tokens: YYYY (year), YY, MM (month), DD (day), #### (counter, 3 or more #). The date is the invoice posting date. The counter restarts every year. Do not use the letter pairs YY, MM or DD inside your own prefix text. Invoices are named <number>-A and <number>-B.",
    "fieldname": "base_number_format",
    "fieldtype": "Data",
    "label": "Base Number Format",
    "reqd": 1
   },
   {
+   "fieldname": "number_preview",
+   "fieldtype": "Data",
+   "label": "Preview (refreshes when you save)",
+   "read_only": 1
+  },
+  {
    "fieldname": "controls_section",
    "fieldtype": "Section Break",
-   "label": "Rules and Controls"
+   "label": "Controls"
   },
   {
-   "default": "Services Date",
-   "description": "Which date on the PO Entry Sheet decides the Vendor Invoicing Compliance rule. Only matters once a second rule exists.",
-   "fieldname": "rule_date_basis",
-   "fieldtype": "Select",
-   "label": "Rule Date Basis",
-   "options": "Services Date\nPO Date\nSheet Date"
+   "description": "Optional. Falls back to Selling Settings. Use a price list in the company currency (USD) so ERPNext never looks up an exchange rate for it.",
+   "fieldname": "selling_price_list",
+   "fieldtype": "Link",
+   "label": "Selling Price List for Paired Invoices",
+   "options": "Price List"
   },
   {
-   "fieldname": "column_break_2",
+   "default": "1",
+   "description": "Submitting Invoice A also submits Invoice B (and the other way round), in one transaction.",
+   "fieldname": "submit_pair_together",
+   "fieldtype": "Check",
+   "label": "Submit A and B Together"
+  },
+  {
+   "fieldname": "column_break_1",
    "fieldtype": "Column Break"
   },
   {
+   "default": "0.05",
+   "description": "Largest difference allowed between Qty x Rate and the printed amount on a sheet line before a warning is shown.",
+   "fieldname": "rounding_tolerance",
+   "fieldtype": "Float",
+   "label": "Sheet Rounding Tolerance"
+  },
+  {
    "default": "Accounts User",
-   "description": "Role allowed to use Create > Invoice A / Invoice B (Accounts Manager and System Manager are always allowed).",
+   "description": "Role allowed to use Create > Invoices A and B (Accounts Manager and System Manager are always allowed).",
    "fieldname": "invoice_action_role",
    "fieldtype": "Link",
    "label": "Role That Can Create Paired Invoices",
@@ -103,6 +118,14 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "read": 1,
+   "role": "Accounts User"
   }
  ],
  "row_format": "Dynamic",
